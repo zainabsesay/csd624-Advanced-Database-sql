@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMS — Dashboard</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<!-- Chart.js for dashboard charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-layout">
+
+<!-- ■■ Sidebar Navigation ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ -->
+<aside class="sidebar" id="sidebar">
+<div class="sidebar__brand">
+<span class="brand-icon">■</span>
+<span class="brand-name">SMS Portal</span>
+</div>
+
+<nav class="sidebar__nav">
+<a href="dashboard.html" class="nav-link active">
+<span class="nav-icon">■</span> Dashboard
+</a>
+<a href="students.html" class="nav-link">
+<span class="nav-icon">■</span> Students
+</a>
+<a href="courses.html" class="nav-link">
+<span class="nav-icon">■</span> Courses
+</a>
+<a href="grades.html" class="nav-link">
+<span class="nav-icon">■</span> Grades
+</a>
+<a href="attendance.html" class="nav-link">
+<span class="nav-icon">■</span> Attendance
+</a>
+<a href="library.html" class="nav-link">
+<span class="nav-icon">■</span> Library
+</a>
+<a href="fees.html" class="nav-link">
+<span class="nav-icon">■</span> Fees
+</a>
+</nav>
+
+<div class="sidebar__footer">
+<span id="currentUser" class="user-name">Dr A.J. Fofanah</span>
+<button onclick="logout()" class="btn btn--ghost btn--sm">Logout</button>
+</div>
+</aside>
+
+<!-- ■■ Top Header ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ -->
+<div class="app-container">
+<header class="topbar">
+<button class="topbar__toggle" onclick="toggleSidebar()" aria-label="Menu">■</button>
+<div class="topbar__title">
+<h1>Dashboard</h1>
+<span class="topbar__breadcrumb">Home / Dashboard</span>
+</div>
+<div class="topbar__actions">
+<span class="badge badge--info" id="academicYear">2024/2025</span>
+<div class="avatar" title="Profile">AJ</div>
+</div>
+</header>
+
+<!-- ■■ Main Content ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ -->
+<main class="main-content" id="mainContent">
+<!-- Dashboard content injected here — see Step 4 -->
+ <!-- Paste inside <main class="main-content"> in dashboard.html -->
+
+<!-- KPI Stats Grid -->
+
+<div class="stats-grid"
+style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+<div class="stat-card">
+<div class="stat-icon" style="background:#E3F2FD;">■■■</div>
+<div>
+<div class="stat-value" id="kpiStudents">—</div>
+<div class="stat-label">Total Students</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon" style="background:#E8F5E9;">■</div>
+<div>
+<div class="stat-value" id="kpiCourses">—</div>
+<div class="stat-label">Active Courses</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon" style="background:#FFF8E1;">■</div>
+<div>
+<div class="stat-value" id="kpiEnrolments">—</div>
+<div class="stat-label">Enrolments</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon" style="background:#F3E5F5;">■■</div>
+<div>
+<div class="stat-value" id="kpiAtRisk">—</div>
+<div class="stat-label">Students At Risk</div>
+</div>
+</div>
+</div>
+
+<!-- Charts Row -->
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px;">
+<div class="card">
+<div class="card__header">
+<span class="card__title">Enrolments by Department</span>
+<select id="chartYear" class="form-control" style="width:140px;">
+<option value="2024/2025">2024/2025</option>
+<option value="2023/2024">2023/2024</option>
+</select>
+</div>
+<canvas id="enrolmentChart" height="200"></canvas>
+</div>
+<div class="card">
+<div class="card__header">
+<span class="card__title">Grade Distribution</span>
+</div>
+<canvas id="gradeChart" height="200"></canvas>
+</div>
+</div>
+
+<!-- Recent Enrolments Table -->
+<div class="card">
+<div class="card__header">
+<span class="card__title">Recent Enrolments</span>
+<a href="students.html" class="btn btn--ghost btn--sm">View All →</a>
+</div>
+<div id="recentTable">Loading...</div>
+</div>
+</main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

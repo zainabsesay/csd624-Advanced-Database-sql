@@ -1,0 +1,55 @@
+/* ■■ Responsive Design ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+
+/* Tablet: collapse sidebar, adjust grid */
+@media (max-width: 1024px) {
+.app-layout {
+grid-template-columns: var(--sidebar-collapsed) 1fr;
+}
+
+.brand-name, .sidebar__footer .user-name,
+.nav-link span:not(.nav-icon) {
+display: none;
+}
+
+.sidebar__brand { justify-content: center; }
+.nav-link { justify-content: center; }
+
+.form-grid, .form-grid--3 {
+grid-template-columns: 1fr;
+}
+}
+
+/* Mobile: sidebar becomes overlay */
+@media (max-width: 768px) {
+.app-layout {
+grid-template-columns: 1fr;
+}
+
+.sidebar {
+position: fixed;
+left: -100%;
+top: 0;
+height: 100%;
+width: var(--sidebar-width);
+transition: left .25s ease;
+z-index: 200;
+}
+
+.sidebar.open {
+left: 0;
+}
+
+.topbar__toggle { display: flex; }
+
+.stats-grid {
+grid-template-columns: 1fr 1fr !important;
+}
+}
+
+@media (max-width: 480px) {
+.stats-grid { grid-template-columns: 1fr !important; }
+.main-content { padding: var(--space-md); }
+}
+
+/* ■■ Sidebar toggle JS helper ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+/* Called by toggleSidebar() in dashboard.js */

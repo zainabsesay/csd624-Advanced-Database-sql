@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management | Student Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        :root {
+            --page-bg: #f3f6fb;
+            --surface: #ffffff;
+            --ink: #172b4d;
+            --muted: #718096;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-soft: #e6f4f1;
+            --border: #e3eaf2;
+        }
+
+        body {
+            background: var(--page-bg);
+        }
+
+        .library-page {
+            padding: 28px;
+            max-width: 1600px;
+            margin: 0 auto;
+            color: var(--ink);
+        }
+
+        /* Page Header */
+        .library-page .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .library-page .page-heading h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 8px;
+        }
+
+        .library-page .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Cards */
+        .library-page .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(23, 43, 77, 0.04);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .library-page .card:hover {
+            box-shadow: 0 5px 16px rgba(23, 43, 77, 0.07);
+        }
+
+        /* Toolbar */
+        .library-toolbar {
+            display: flex;
+            gap: 16px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .library-toolbar .form-group {
+            flex: 1;
+            min-width: 200px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Form Elements */
+        .library-page .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .library-page .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 13px;
+            border: 1px solid #d7e0ea;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .library-page .form-control:hover {
+            border-color: #9abbb5;
+        }
+
+        .library-page .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        /* Buttons */
+        .library-page .btn {
+            min-height: 44px;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .library-page .btn--ghost {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+        }
+
+        .library-page .btn--ghost:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+
+        /* Status Message */
+        .library-status {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .library-error {
+            color: #c62828;
+        }
+
+        /* Table */
+        .library-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            min-height: 180px;
+        }
+
+        .library-table-wrapper table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        .library-table-wrapper th,
+        .library-table-wrapper td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .library-table-wrapper th {
+            background: #edf6f4;
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .library-table-wrapper td {
+            color: #475569;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .library-table-wrapper tbody tr:hover td {
+            background: #f7fbfa;
+        }
+
+        .library-table-wrapper tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .library-table-wrapper input,
+        .library-table-wrapper select {
+            min-height: 38px;
+            padding: 8px 10px;
+            border: 1px solid #d7e0ea;
+            border-radius: 7px;
+            font: inherit;
+            color: var(--ink);
+            background: #fff;
+        }
+
+        .library-table-wrapper input:focus,
+        .library-table-wrapper select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+        }
+
+        /* Messages */
+        .library-message {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .library-page {
+                padding: 20px;
+            }
+
+            .library-page .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .library-page .card {
+                padding: 18px;
+            }
+
+            .library-toolbar {
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .library-page {
+                padding: 15px;
+            }
+
+            .library-page .page-heading h1 {
+                font-size: 22px;
+            }
+
+            .library-page .card {
+                padding: 16px;
+                border-radius: 11px;
+            }
+
+            .library-toolbar {
+                align-items: stretch;
+            }
+
+            .library-toolbar .form-group,
+            .library-toolbar button {
+                width: 100%;
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="library-page">
+
+        <!-- Page Header -->
+        <header class="page-heading">
+            <h1>Library Management</h1>
+
+            <p>
+                Manage books, search the catalogue and monitor overdue loans.
+            </p>
+        </header>
+
+        <!-- Library Search and Filters -->
+        <section class="card" style="margin-bottom:24px;">
+
+            <div class="library-toolbar">
+
+                <div class="form-group">
+                    <label class="form-label" for="bookSearch">
+                        Search Books
+                    </label>
+
+                    <input
+                        type="search"
+                        id="bookSearch"
+                        class="form-control"
+                        placeholder="Title, author, or ISBN..."
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bookCategory">
+                        Category
+                    </label>
+
+                    <select id="bookCategory" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="Computing">Computing</option>
+                        <option value="Science">Science</option>
+                        <option value="Business">Business</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn--ghost"
+                    id="overdueLoansBtn"
+                >
+                    Overdue Loans
+                </button>
+
+            </div>
+
+            <div
+                id="libraryStatus"
+                class="library-status"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+        <!-- Library Catalogue -->
+        <section class="card">
+
+            <div id="booksTable" class="library-table-wrapper">
+                <p class="library-message">
+                    Loading library catalogue...
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Load shared API helper and Library JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/library.js"></script>
+
+</body>
+</html>

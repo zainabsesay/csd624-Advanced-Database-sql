@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS — Grades</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --page-bg: #f3f6fb;
+            --surface: #ffffff;
+            --ink: #172b4d;
+            --muted: #718096;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-soft: #e6f4f1;
+            --border: #e3eaf2;
+        }
+
+        body {
+            background: var(--page-bg);
+        }
+
+        .grades-page {
+            padding: 28px;
+            max-width: 1600px;
+            margin: 0 auto;
+            color: var(--ink);
+        }
+
+        /* Page Header */
+        .grades-page .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .grades-page .page-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 8px;
+        }
+
+        .grades-page .page-header p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Cards */
+        .grades-page .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(23, 43, 77, 0.04);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .grades-page .card:hover {
+            box-shadow: 0 5px 16px rgba(23, 43, 77, 0.07);
+        }
+
+        /* Statistics */
+        .grades-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .grades-stats .card {
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+
+        .grades-stats .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .grades-stats h3 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 12px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* Section headings */
+        .grades-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 7px;
+        }
+
+        .grades-section-description {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Forms */
+        .grades-page .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .grades-page .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .grades-page .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 13px;
+            border: 1px solid #d7e0ea;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .grades-page .form-control:hover:not(:disabled) {
+            border-color: #9abbb5;
+        }
+
+        .grades-page .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .grades-page .form-control:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Grade sheet header */
+        .grade-sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        #gradeStudentCount {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Grade table */
+        #gradeEntryTable {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 9px;
+        }
+
+        #gradeEntryTable table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        #gradeEntryTable th,
+        #gradeEntryTable td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #gradeEntryTable th {
+            background: #edf6f4;
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        #gradeEntryTable td {
+            color: #475569;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        #gradeEntryTable tbody tr:hover td {
+            background: #f7fbfa;
+        }
+
+        #gradeEntryTable tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        #gradeEntryTable input,
+        #gradeEntryTable select {
+            min-height: 38px;
+            padding: 8px 10px;
+            border: 1px solid #d7e0ea;
+            border-radius: 7px;
+            font: inherit;
+            color: var(--ink);
+            background: #fff;
+            max-width: 100%;
+        }
+
+        #gradeEntryTable input:focus,
+        #gradeEntryTable select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+        }
+
+        /* Empty state */
+        .grade-empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .grade-empty-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 18px;
+            border-radius: 18px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 30px;
+        }
+
+        .grade-empty-state h3 {
+            color: var(--ink);
+            font-size: 18px;
+            margin: 0 0 9px;
+        }
+
+        .grade-empty-state p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .grades-page .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .grades-page .btn--ghost {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 10px 16px;
+            text-decoration: none;
+        }
+
+        .grades-page .btn--ghost:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grades-page {
+                padding: 20px;
+            }
+
+            .grades-page .page-header h2 {
+                font-size: 24px;
+            }
+
+            .grades-page .card {
+                padding: 18px;
+            }
+
+            .grades-stats {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grades-page {
+                padding: 15px;
+            }
+
+            .grades-page .card {
+                padding: 16px;
+                border-radius: 11px;
+            }
+
+            .grades-page .page-header {
+                align-items: flex-start;
+            }
+
+            .grades-page .page-header h2 {
+                font-size: 22px;
+            }
+
+            .grades-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .grade-sheet-header {
+                align-items: flex-start;
+            }
+
+            #gradeStudentCount {
+                margin-top: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="grades-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h2>Grades</h2>
+            <p>Enter, manage and review student assessment grades</p>
+        </div>
+
+        <a href="dashboard.html" class="btn btn--ghost">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Grade Statistics -->
+    <div class="grades-stats">
+
+        <div class="card">
+            <p class="stat-label">Selected Course</p>
+            <h3 id="gradeSelectedCourse">—</h3>
+        </div>
+
+        <div class="card">
+            <p class="stat-label">Selected Assessment</p>
+            <h3 id="gradeSelectedAssessment">—</h3>
+        </div>
+
+        <div class="card">
+            <p class="stat-label">Grade Sheet Status</p>
+            <h3 id="gradeSheetStatus">Not loaded</h3>
+        </div>
+
+    </div>
+
+    <!-- Course and Assessment Selection -->
+    <section class="card" style="margin-bottom:26px;">
+
+        <div style="margin-bottom:22px;">
+            <h3 class="grades-section-title">Grade Entry</h3>
+            <p class="grades-section-description">
+                Select a course and assessment to load the student grade sheet.
+            </p>
+        </div>
+
+        <div style="display:grid;
+                    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                    gap:18px;align-items:end;">
+
+            <div class="form-group" style="margin:0;">
+                <label for="gradeCourse" class="form-label">
+                    Select Course
+                </label>
+
+                <select id="gradeCourse" class="form-control">
+                    <option value="">Loading courses...</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label for="gradeAssessment" class="form-label">
+                    Select Assessment
+                </label>
+
+                <select id="gradeAssessment" class="form-control" disabled>
+                    <option value="">Select a course first</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Grade Sheet Header -->
+    <div class="grade-sheet-header">
+        <div>
+            <h3 class="grades-section-title" style="font-size:20px;">
+                Student Grade Sheet
+            </h3>
+
+            <p class="grades-section-description">
+                Student marks and assessment results
+            </p>
+        </div>
+
+        <span id="gradeStudentCount">
+            No grade sheet loaded
+        </span>
+    </div>
+
+    <!-- Grade Entry Table -->
+    <section class="card">
+        <div id="gradeEntryTable">
+
+            <div class="grade-empty-state">
+                <div class="grade-empty-icon">
+                    &#128203;
+                </div>
+
+                <h3>No Grade Sheet Loaded</h3>
+
+                <p>
+                    Select a course and assessment above to load the grade sheet.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Load API helper before Grades JavaScript -->
+<script src="js/api.js"></script>
+<script src="js/grades.js"></script>
+
+</body>
+</html>

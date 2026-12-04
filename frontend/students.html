@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Student Management System</title>
+
+    <style>
+        :root {
+            --page-bg: #f3f6fb;
+            --surface: #ffffff;
+            --ink: #172b4d;
+            --muted: #718096;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-soft: #e6f4f1;
+            --border: #e3eaf2;
+            --table-head: #edf5f4;
+            --row-hover: #f4faf9;
+        }
+
+        .students-page {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            padding: 32px;
+            max-width: 1440px;
+            margin: 24px auto;
+            background: var(--page-bg);
+            border-radius: 20px;
+        }
+
+        .students-page * {
+            box-sizing: border-box;
+        }
+
+        .students-page .students-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+            padding: 8px 2px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .students-page h1 {
+            font-size: 30px;
+            letter-spacing: -0.6px;
+            margin: 0 0 7px;
+            font-weight: 750;
+            color: var(--ink);
+        }
+
+        .students-page .subtitle {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .students-page .students-actions {
+            display: flex;
+            gap: 11px;
+            flex-wrap: wrap;
+        }
+
+        .students-page button,
+        .students-page input,
+        .students-page select,
+        .students-page textarea {
+            font: inherit;
+        }
+
+        .students-page button {
+            cursor: pointer;
+        }
+
+        .students-page .student-btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-weight: 650;
+            font-size: 14px;
+            transition: background .18s ease,
+                        transform .18s ease,
+                        box-shadow .18s ease;
+        }
+
+        .students-page .student-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .students-page .student-btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, .16);
+        }
+
+        .students-page .student-btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .students-page .student-btn-secondary {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+
+        .students-page .student-btn-secondary:hover {
+            background: #d4ebe6;
+        }
+
+        .students-page .student-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .students-page .student-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(31, 55, 80, .045);
+        }
+
+        .students-page .filter-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 18px;
+            align-items: end;
+        }
+
+        .students-page .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .students-page .field label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #40516a;
+        }
+
+        .students-page .field input,
+        .students-page .field select,
+        .students-page .field textarea {
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid #d6e0ea;
+            border-radius: 9px;
+            background: #fbfdff;
+            color: var(--ink);
+            transition: border-color .18s ease,
+                        box-shadow .18s ease;
+        }
+
+        .students-page .field textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        .students-page .field input:focus,
+        .students-page .field select:focus,
+        .students-page .field textarea:focus {
+            outline: none;
+            border-color: #0f9b8e;
+            box-shadow: 0 0 0 3px rgba(15, 155, 142, .13);
+        }
+
+        .students-page .student-count {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .students-page .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .students-page table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 720px;
+        }
+
+        .students-page th,
+        .students-page td {
+            text-align: left;
+            padding: 14px 15px;
+            border-bottom: 1px solid #edf1f5;
+            vertical-align: middle;
+        }
+
+        .students-page th {
+            background: var(--table-head);
+            color: #315b59;
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .045em;
+            white-space: nowrap;
+        }
+
+        .students-page td {
+            font-size: 14px;
+            color: #33445c;
+        }
+
+        .students-page tbody tr:nth-child(even) {
+            background: #fbfdfe;
+        }
+
+        .students-page tbody tr:hover {
+            background: var(--row-hover);
+        }
+
+        .students-page tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .students-page .status-pill {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 6px 11px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .students-page .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .students-page .status-other {
+            background: #e8edf4;
+            color: #475569;
+        }
+
+        .students-page .table-message {
+            text-align: center;
+            padding: 36px 12px;
+            color: var(--muted);
+        }
+
+        .students-page .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        /* Add/Edit Student modal */
+
+        #studentModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
+            background: rgba(15, 32, 50, .62);
+            backdrop-filter: blur(3px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        #studentModal.active {
+            display: flex !important;
+        }
+
+        #studentModal .student-modal-card {
+            width: 100%;
+            max-width: 850px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,.6);
+            border-radius: 17px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+        }
+
+        #studentModal .student-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 23px 26px;
+            border-bottom: 1px solid var(--border);
+            background: #f7fbfa;
+        }
+
+        #studentModal .student-modal-header h2 {
+            margin: 0;
+            font-size: 21px;
+            color: var(--ink);
+        }
+
+        #studentModal .student-close {
+            border: 0;
+            background: transparent;
+            color: #718096;
+            font-size: 28px;
+            line-height: 1;
+            padding: 4px 8px;
+        }
+
+        #studentModal .student-modal-body {
+            padding: 26px;
+        }
+
+        #studentModal .student-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        #studentModal .full-width {
+            grid-column: 1 / -1;
+        }
+
+        #studentModal .student-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 18px 26px;
+            border-top: 1px solid var(--border);
+            background: #fbfcfd;
+        }
+
+        /* Toast notifications */
+
+        .student-toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 10001;
+            max-width: min(400px, calc(100vw - 40px));
+            padding: 14px 18px;
+            border-radius: 10px;
+            color: #fff;
+            background: #334155;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+        }
+
+        .student-toast.success {
+            background: #15803d;
+        }
+
+        .student-toast.error {
+            background: #b91c1c;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 900px) {
+            .students-page .filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .students-page {
+                padding: 16px;
+                margin: 10px auto;
+                border-radius: 13px;
+            }
+
+            .students-page .filter-grid,
+            #studentModal .student-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #studentModal .full-width {
+                grid-column: auto;
+            }
+
+            #studentModal .student-modal-header,
+            #studentModal .student-modal-body,
+            #studentModal .student-modal-footer {
+                padding: 17px;
+            }
+
+            .students-page .student-panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="students-page" id="studentsPage">
+
+    <header class="students-header">
+        <div>
+            <h1>Students</h1>
+            <p class="subtitle">Manage student records and enrolments</p>
+        </div>
+
+        <div class="students-actions">
+            <button
+                type="button"
+                class="student-btn student-btn-primary"
+                onclick="openAddStudentModal()">
+                + Add Student
+            </button>
+
+            <button
+                type="button"
+                class="student-btn student-btn-secondary"
+                onclick="exportStudents()">
+                Export CSV
+            </button>
+        </div>
+    </header>
+
+    <!-- Search and filters -->
+    <section class="student-panel">
+        <div class="filter-grid">
+
+            <div class="field">
+                <label for="searchInput">Search Students</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search name, number or email..."
+                    oninput="debouncedStudentSearch()">
+            </div>
+
+            <div class="field">
+                <label for="filterDept">Department</label>
+                <select id="filterDept" onchange="filterStudents()">
+                    <option value="">All Departments</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="filterLevel">Programme</label>
+                <select id="filterLevel" onchange="filterStudents()">
+                    <option value="">All Programmes</option>
+                    <option value="Foundation">Foundation</option>
+                    <option value="BSc">BSc</option>
+                    <option value="MSc">MSc</option>
+                    <option value="PhD">PhD</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus" onchange="filterStudents()">
+                    <option value="">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Graduated">Graduated</option>
+                    <option value="Suspended">Suspended</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Students table -->
+    <section class="student-panel">
+
+        <div class="student-count" id="studentCount">
+            Loading student records...
+        </div>
+
+        <div id="studentsTable">
+            <div class="table-message">Loading students...</div>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+
+    </section>
+
+</main>
+
+<!-- Add/Edit Student Modal -->
+<div
+    id="studentModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalTitle"
+    onclick="if (event.target === this) closeStudentModal()">
+
+    <div class="student-modal-card">
+
+        <div class="student-modal-header">
+            <h2 id="modalTitle">Add New Student</h2>
+
+            <button
+                type="button"
+                class="student-close"
+                aria-label="Close form"
+                onclick="closeStudentModal()">
+                &times;
+            </button>
+        </div>
+
+        <form id="studentForm" onsubmit="saveStudent(event)">
+
+            <div class="student-modal-body">
+                <div class="student-form-grid">
+
+                    <div class="field">
+                        <label for="fFirstName">First Name *</label>
+                        <input
+                            id="fFirstName"
+                            name="FirstName"
+                            type="text"
+                            required
+                            maxlength="100">
+                    </div>
+
+                    <div class="field">
+                        <label for="fLastName">Last Name *</label>
+                        <input
+                            id="fLastName"
+                            name="LastName"
+                            type="text"
+                            required
+                            maxlength="100">
+                    </div>
+
+                    <div class="field">
+                        <label for="fStudentNumber">Student Number *</label>
+                        <input
+                            id="fStudentNumber"
+                            name="StudentNumber"
+                            type="text"
+                            required
+                            maxlength="50">
+                    </div>
+
+                    <div class="field">
+                        <label for="fDateOfBirth">Date of Birth</label>
+                        <input
+                            id="fDateOfBirth"
+                            name="DateOfBirth"
+                            type="date">
+                    </div>
+
+                    <div class="field">
+                        <label for="fGender">Gender</label>
+                        <select id="fGender" name="Gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="fEmail">Email</label>
+                        <input
+                            id="fEmail"
+                            name="Email"
+                            type="email"
+                            maxlength="150">
+                    </div>
+
+                    <div class="field">
+                        <label for="fPhone">Phone</label>
+                        <input
+                            id="fPhone"
+                            name="Phone"
+                            type="tel"
+                            maxlength="30">
+                    </div>
+
+                    <div class="field">
+                        <label for="fDepartment">Department *</label>
+                        <select
+                            id="fDepartment"
+                            name="DepartmentID"
+                            required>
+                            <option value="">Loading departments...</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="fProgramme">Programme *</label>
+                        <select
+                            id="fProgramme"
+                            name="ProgrammeLevel"
+                            required>
+                            <option value="">Select Programme</option>
+                            <option value="Foundation">Foundation</option>
+                            <option value="BSc">BSc</option>
+                            <option value="MSc">MSc</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="fEnrolYear">Enrolment Year *</label>
+                        <input
+                            id="fEnrolYear"
+                            name="EnrolmentYear"
+                            type="number"
+                            min="1900"
+                            max="2100"
+                            required>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="fAddress">Address</label>
+                        <textarea
+                            id="fAddress"
+                            name="Address"
+                            maxlength="500"></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="student-modal-footer">
+                <button
+                    type="button"
+                    class="student-btn student-btn-secondary"
+                    onclick="closeStudentModal()">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveBtn"
+                    class="student-btn student-btn-primary">
+                    Save Student
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Toast notifications -->
+<div
+    id="studentToast"
+    class="student-toast"
+    role="status"
+    aria-live="polite"
+    hidden>
+</div>
+
+<!--
+    Load api.js first, then expose the existing API helper,
+    and finally load students.js.
+-->
+<script src="js/api.js"></script>
+
+<script>
+    if (typeof api !== "undefined") {
+        window.api = api;
+    } else {
+        console.error(
+            "API helper not found. Check the path to js/api.js."
+        );
+    }
+</script>
+
+<script src="js/students.js"></script>
+
+</body>
+</html>
